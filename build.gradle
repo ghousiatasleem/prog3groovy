@@ -1,0 +1,33 @@
+plugins {
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    {
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    }
+}
+
+test {
+    outputs.upToDateWhen {false}
+    testLogging {
+        events "passed","failed","skipped"
+        exceptionFormat"full"
+        showStandardStreams=true
+    }
+}
+application{
+    mainClass='org.example.Addition'
+}
+tasks.register("printMessage"){
+doLast{
+println 'This is a custom task automation'
+}
+}
